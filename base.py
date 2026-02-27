@@ -1,9 +1,15 @@
 ##starting point for our awesome game
 
 ## --------------------- Things to add (If you think of more things add them here, also remove things you finish adding) ---------------------- 
-""" - Add data set for the questions with categories or csv file with the data 
-    - Add the rest of the user inputs and output it with the write_options method
-    - Show the questions and compare user input with the correct answer to update user score and q_num
+""" 
+   - I think our handle input might need some tweaking maybe seems kind of hard coded for answering questions would it be possible to have it so,
+   the commands[a,b,c,d] can be used not only to answer questions but also to pick the genre. For now they have to type it out.
+   
+   - Also currently the user cannot quit from the genre selection, Quitting is only available when the question is on screen.
+   
+   - The Game Ends when the user finishes all questions, instead add a choose to either end the game with q or continue with a different genre
+   
+   - Add error handling to prompt the user to enter a correct genre when inputted incorrectly instead of terminating game.
 """
 
 import random
@@ -18,37 +24,66 @@ class TriviaGame:
       ##load JSON database w/ some rudimentary error handling
       try:
          with open('questions.json', 'r') as file:
-            self.questions = json.load(file)
-            random.shuffle(self.questions) #shuffle questions deck
+            self.questions = json.load(file) # This deck should never change only genre_questions deck should
+            
       except json.decoder.JSONDecodeError:
          print("Please validate questions database")
          self.running = False
+         
       except FileNotFoundError:
          print("Error: question file not found!")
          self.running = False
+      
+   def sort_questions(self,genre): # Makes new deck that will be output and should be cleared everytime a new genre is selected
+      self.genre_questions = []
+      self.question_num = 0
+      
+      for item in self.questions:
+         if item["topic"] == genre:
+            self.genre_questions.append(item)
+      random.shuffle(self.genre_questions) # New shuffle since this is the deck that will be output
+      self.display_current_question()
+      
+         
    def display_current_question(self):
-      if self.question_num >= len(self.questions):
-         print(f"\nNo more questions! Final Score: {self.score}/{len(self.questions)}")
-         self.running = False
-         return
-      current_q = self.questions[self.question_num]
+      if self.question_num >= len(self.genre_questions):
+         self.quit_game()
+         return 
+      
+      current_q = self.genre_questions[self.question_num]
       print(f"---Question {self.question_num + 1}---")
       print(current_q['question'])
       self.current_mapping = {}
       letters = ['A', 'B', 'C', 'D']
+      
       for idx, option in enumerate(current_q['choices']):
          letter = letters[idx]
          print(f"{letter}: {option}")
          self.current_mapping[letter] = option
+      print(f"\nQ: To exit the game") # Option so user knows that they can exit the game
+         
+   def intro_Message(self):
+      self.available_genres = set() # This is to remove duplicates from the .json when showing user the genre options
+      
+      for item in self.questions:
+         self.available_genres.add(item["topic"])
+      self.available_genres = sorted(self.available_genres) # Makes it into a sorted list
+      
+      print("Welcome to the Trivia Game! Please choose a genre below to start")
+      for idx, genre in enumerate(self.available_genres, start = 1):
+         print(f"{idx}: {genre}")
+      
+         
    def handle_input(self, user_in):
       user_in = user_in.upper().strip()
 
       if user_in.lower() == 'q':
-         self.quit_game
+         self.quit_game()
          return
+      
       if user_in in self.current_mapping:
          chosen_answer = self.current_mapping[user_in]
-         correct_answer = self.questions[self.question_num]['answer']
+         correct_answer = self.genre_questions[self.question_num]['answer']
 
          if chosen_answer == correct_answer:
             print("Correct!")
@@ -59,6 +94,7 @@ class TriviaGame:
          self.question_num += 1
       else:
          print("Invalid input. PLease choose A, B, C, D or 'q' to quit.")
+      self.display_current_question()
       #Methods below are all the methods for the self.command dictionary.
    def quit_game(self):
          print(f"\nHope you had fun! Final Score: {self.score}")
@@ -86,14 +122,12 @@ class TriviaGame:
 game = TriviaGame()
 
 while game.running:
-   game.display_current_question()
-   if game.running:
-         choice = input("\nYour Answer: ")
-         game.handle_input(choice)
-
-
-   # print("This is a placeholder message until we have questions")
-   # print("--------------") # Added this cause I thought a seperater between the key options and questions is a good add.
+   game.intro_Message()
+   genre_choice = input("Pick a genre:\n") # Strict and expects it to be typed perfectly should be tweaked 
+   game.sort_questions(genre_choice)
+   while  game.running and game.question_num < len(game.genre_questions):
+      choice = input("\nYour Answer: ")
+      game.handle_input(choice)
 
 ##JSON Blank Template. JSON inputs are comma seperated.
 """
