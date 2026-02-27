@@ -3,24 +3,73 @@
 
 {
     "question": "What is the powerhouse of the cell?",
-    "choices": ["The mitochondria", "The golgi apperatus", "Arnold Schwarzenegger"],
+    "choices": ["The mitochondria", "The golgi apperatus", "Arnold Schwarzenegger", "The endoplasmic reticulum"],
     "answer": "The mitochondria",
     "topic": "Science"
+},
+
+{
+    "question": "What produces the majority of the breathable air on earth?",
+    "choices": ["Trees", "Ocean", "Plants", "Animals"],
+    "answer": "Ocean",
+    "topic": "Science"
+},
+
+{
+    "question": "What is the chemical sybol for gold?",
+    "choices": ["Au", "Ag", "Gd", "Go"],
+    "answer": "Au",
+    "topic": "Science"
+},
+
+{
+    "question": "What mineral can you add to water to make things float?",
+    "choices": ["Salt", "Sugar", "Iron", "Copper"],
+    "answer": "Salt",
+    "topic": "Science"
+},
+
+{
+    "question": "What is the largest planet in our solar system?",
+    "choices": ["Earth", "Mars", "Jupiter", "Saturn"],
+    "answer": "Jupiter",
+    "topic": "Science"
+},
+
+{
+   "question": "What year was the first Batman comic book published?",
+   "choices": ["1939", "1945", "1950", "1960"],
+   "answer": "1939",
+   "topic": "Movies" 
+},
+
+{
+    "question": "In HarryPotter and the Sorcerer's stone, what keeps the three-headed dog asleep?",
+    "choices": ["A lullaby", "A spell", "A potion", "Music"],
+    "answer": "Music",
+    "topic": "Movies"
+},
+
+{
+    "question": "What year was the original Jurassic Park released in theatres?",
+    "choices": ["1990", "1993", "1995", "2000"],
+    "answer": "1993",
+    "topic": "Movies"
+},
+
+{
+    "question": "What is the Grinch's dog's name?",
+    "choices": ["Max", "Rover", "Sparky", "Buddy"],
+    "answer": "Max",
+    "topic": "Movies"
+},
+
+{
+    "question": "How many Academy Awards did Titanic win?",
+    "choices": ["5", "8", "11", "14"],
+    "answer": "11",
+    "topic": "Movies"
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     
 ]
