@@ -14,6 +14,7 @@
 
 import random
 import json ## module for accessing our "game database"-- please see "questions.json" ##Note: JSON does not support comments, I am adding a blank JSON template at the bottom of this code.
+import getch ##single char input lib
 
 class TriviaGame:        
    def __init__(self):
@@ -34,12 +35,13 @@ class TriviaGame:
          print("Error: question file not found!")
          self.running = False
       
-   def sort_questions(self,genre): # Makes new deck that will be output and should be cleared everytime a new genre is selected
+   def sort_questions(self,genre_in): # Makes new deck that will be output and should be cleared everytime a new genre is selected
       self.genre_questions = []
       self.question_num = 0
-      
+      genre_in = self.current_genre[genre_in]
+
       for item in self.questions:
-         if item["topic"] == genre:
+         if item["topic"] == genre_in:
             self.genre_questions.append(item)
       random.shuffle(self.genre_questions) # New shuffle since this is the deck that will be output
       self.display_current_question()
@@ -51,7 +53,7 @@ class TriviaGame:
          return 
       
       current_q = self.genre_questions[self.question_num]
-      print(f"---Question {self.question_num + 1}---")
+      print(f"\n---Question {self.question_num + 1}---")
       print(current_q['question'])
       self.current_mapping = {}
       letters = ['A', 'B', 'C', 'D']
@@ -64,14 +66,18 @@ class TriviaGame:
          
    def intro_Message(self):
       self.available_genres = set() # This is to remove duplicates from the .json when showing user the genre options
+      numbers = [1,2,3,4,5,6,7,8]
+      self.current_genre = {}
       
       for item in self.questions:
          self.available_genres.add(item["topic"])
       self.available_genres = sorted(self.available_genres) # Makes it into a sorted list
       
       print("Welcome to the Trivia Game! Please choose a genre below to start")
-      for idx, genre in enumerate(self.available_genres, start = 1):
-         print(f"{idx}: {genre}")
+      for idx, genre in enumerate(self.available_genres):
+         number = numbers[idx]
+         print(f"{number}: {genre}")
+         self.current_genre[number] = genre
       
          
    def handle_input(self, user_in):
@@ -123,10 +129,13 @@ game = TriviaGame()
 
 while game.running:
    game.intro_Message()
-   genre_choice = input("Pick a genre:\n") # Strict and expects it to be typed perfectly should be tweaked 
-   game.sort_questions(genre_choice)
+   print("\nPick a genre")
+   genre_input = int(getch.getch())
+   game.sort_questions(genre_input)
+
    while  game.running and game.question_num < len(game.genre_questions):
-      choice = input("\nYour Answer: ")
+      print("\nYour Answer:")
+      choice = getch.getch()
       game.handle_input(choice)
 
 ##JSON Blank Template. JSON inputs are comma seperated.
