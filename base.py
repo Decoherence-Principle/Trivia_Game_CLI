@@ -15,6 +15,7 @@
 import random
 import json ## module for accessing our "game database"-- please see "questions.json" ##Note: JSON does not support comments, I am adding a blank JSON template at the bottom of this code.
 import getch ##single char input lib
+from playsound3 import playsound
 
 class TriviaGame:        
    def __init__(self):
@@ -94,8 +95,10 @@ class TriviaGame:
          if chosen_answer == correct_answer:
             print("Correct!")
             self.score += 1
+            playsound("ding.mp3")
          else:
             print(f"Wrong! The answer was {correct_answer}.")
+            playsound("buzz.mp3")
          
          self.question_num += 1
       else:
